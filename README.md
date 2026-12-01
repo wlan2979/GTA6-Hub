@@ -22,6 +22,22 @@
 
 ---
 
+## 界面预览
+
+### ① 启动与调优（多内核 + 路径设置 + 零花屏预设）
+![启动与调优](docs/screenshots/01-launch.png)
+
+### ② 显存腾空（GPU 进程识别 + 白名单保护）
+![显存腾空](docs/screenshots/02-vram.png)
+
+### ③ 社区高分内核榜单（智能评分 + 一键拉取 Release）
+![社区高分内核榜单](docs/screenshots/03-race.png)
+
+### ④ 帧率诊断与日志（自动统计 FPS / 耗时 / 爆显存告警）
+![帧率诊断与日志](docs/screenshots/04-diag.png)
+
+---
+
 ## 环境要求
 
 - **操作系统**：Windows 10 / Windows 11 64 位
@@ -34,9 +50,10 @@
 
 1. 克隆或下载本仓库源码：
    ```powershell
-   git clone https://github.com/<your-username>/GTA6-Hub.git
+   git clone https://github.com/wlan2979/GTA6-Hub.git
    cd GTA6-Hub
    ```
+   > 也可以直接前往 [Releases](https://github.com/wlan2979/GTA6-Hub/releases) 下载云端自动编译好的单文件 `GTA6-Hub.exe`（约 70 KB，无需自己编译）。
 2. 使用系统自带的 C# 编译器一键编译：
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build.ps1

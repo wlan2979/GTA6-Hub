@@ -851,7 +851,7 @@ namespace GTA6Hub
             b.FlatAppearance.BorderSize = 0;
             b.BackColor = bg;
             b.ForeColor = Color.White;
-            b.Font = MakeFont(9.5f, FontStyle.Bold);
+            b.Font = MakeFont(8.5f, FontStyle.Bold);
             b.Cursor = Cursors.Hand;
             return b;
         }
@@ -861,7 +861,7 @@ namespace GTA6Hub
             Label l = new Label();
             l.Text = text;
             l.Location = new Point(x, y);
-            l.Size = new Size(w, h);
+            l.AutoSize = true;
             l.ForeColor = fg;
             l.Font = MakeFont(size, style);
             return l;
@@ -870,44 +870,44 @@ namespace GTA6Hub
         private void InitializeUi()
         {
             Text = "GTA6-Hub · VIctory 开源桌面启动器";
-            ClientSize = new Size(1080, 760);
-            MinimumSize = new Size(1020, 720);
+            ClientSize = new Size(1220, 790);
+            MinimumSize = new Size(1160, 740);
             StartPosition = FormStartPosition.CenterScreen;
             BackColor = BgDark;
             ForeColor = TextMain;
-            Font = MakeFont(9.5f, FontStyle.Regular);
+            Font = MakeFont(8.8f, FontStyle.Regular);
 
             Panel topPanel = new Panel();
             topPanel.Dock = DockStyle.Top;
-            topPanel.Height = 96;
+            topPanel.Height = 98;
             topPanel.BackColor = CardBg;
             topPanel.Padding = new Padding(14, 10, 14, 10);
             Controls.Add(topPanel);
 
-            _lblGpuName = MakeLabel("显卡检测中...", 16, 10, 520, 24, TextMain, 11f, FontStyle.Bold);
+            _lblGpuName = MakeLabel("显卡检测中...", 16, 10, 560, 24, TextMain, 10.5f, FontStyle.Bold);
             topPanel.Controls.Add(_lblGpuName);
 
-            _lblGpuDetail = MakeLabel("温度: --  |  占用: --  |  核心频率: --", 16, 38, 520, 20, TextMuted, 9f, FontStyle.Regular);
+            _lblGpuDetail = MakeLabel("温度: --  |  占用: --  |  核心频率: --", 16, 38, 560, 20, TextMuted, 8.5f, FontStyle.Regular);
             topPanel.Controls.Add(_lblGpuDetail);
 
-            _lblTdrCache = MakeLabel("TDR 超时: --  |  预热管线库: --", 16, 62, 560, 20, TextMuted, 9f, FontStyle.Regular);
+            _lblTdrCache = MakeLabel("TDR 超时: --  |  预热管线库: --", 16, 62, 600, 20, TextMuted, 8.5f, FontStyle.Regular);
             topPanel.Controls.Add(_lblTdrCache);
 
-            _lblVramText = MakeLabel("显存占用: -- / -- MB", 590, 12, 470, 22, TextMain, 9.5f, FontStyle.Bold);
+            _lblVramText = MakeLabel("显存占用: -- / -- MB", 660, 12, 530, 22, TextMain, 9f, FontStyle.Bold);
             topPanel.Controls.Add(_lblVramText);
 
             _pbVram = new ProgressBar();
-            _pbVram.Location = new Point(590, 40);
-            _pbVram.Size = new Size(466, 18);
+            _pbVram.Location = new Point(660, 39);
+            _pbVram.Size = new Size(534, 18);
             _pbVram.Maximum = 8192;
             topPanel.Controls.Add(_pbVram);
 
-            _lblTabCtrlNote = MakeLabel("提示: 启动前建议保持充裕显存余量以减少 PCIe 换页卡顿", 590, 64, 466, 20, TextMuted, 8.5f, FontStyle.Regular);
+            _lblTabCtrlNote = MakeLabel("提示: 启动前建议保持充裕显存余量以减少 PCIe 换页卡顿", 660, 64, 534, 20, TextMuted, 8.2f, FontStyle.Regular);
             topPanel.Controls.Add(_lblTabCtrlNote);
 
             _tabs = new TabControl();
             _tabs.Dock = DockStyle.Fill;
-            _tabs.Font = MakeFont(10f, FontStyle.Regular);
+            _tabs.Font = MakeFont(9f, FontStyle.Regular);
             Controls.Add(_tabs);
             _tabs.BringToFront();
 
@@ -949,18 +949,18 @@ namespace GTA6Hub
 
         private TextBox AddDirRow(GroupBox gb, string label, int y, string initialVal, string dialogDesc)
         {
-            gb.Controls.Add(MakeLabel(label, 14, y + 3, 74, 22, TextMuted, 9f, FontStyle.Regular));
+            gb.Controls.Add(MakeLabel(label, 14, y + 3, 95, 22, TextMuted, 8.5f, FontStyle.Regular));
             TextBox tb = new TextBox();
             tb.Text = initialVal;
-            tb.Location = new Point(92, y);
-            tb.Size = new Size(832, 24);
+            tb.Location = new Point(112, y);
+            tb.Size = new Size(944, 24);
             tb.BackColor = InputBg;
             tb.ForeColor = TextMain;
             tb.BorderStyle = BorderStyle.FixedSingle;
             tb.Leave += delegate { SaveDirsFromUi(); RefreshGpuAsync(); };
             gb.Controls.Add(tb);
 
-            Button btn = MakeButton("浏览...", 934, y - 1, 80, 26, InputBg);
+            Button btn = MakeButton("浏览...", 1066, y - 1, 86, 26, InputBg);
             btn.Click += delegate
             {
                 using (FolderBrowserDialog fbd = new FolderBrowserDialog())
@@ -998,13 +998,13 @@ namespace GTA6Hub
             gbKernel.ForeColor = TextMain;
             gbKernel.BackColor = CardBg;
             gbKernel.Location = new Point(14, 8);
-            gbKernel.Size = new Size(1030, 74);
+            gbKernel.Size = new Size(1168, 74);
             page.Controls.Add(gbKernel);
 
             _cbKernel = new ComboBox();
             _cbKernel.DropDownStyle = ComboBoxStyle.DropDownList;
             _cbKernel.Location = new Point(16, 28);
-            _cbKernel.Size = new Size(640, 28);
+            _cbKernel.Size = new Size(710, 28);
             _cbKernel.BackColor = InputBg;
             _cbKernel.ForeColor = TextMain;
             _cbKernel.SelectedIndexChanged += delegate
@@ -1018,15 +1018,15 @@ namespace GTA6Hub
             };
             gbKernel.Controls.Add(_cbKernel);
 
-            Button btnRefKernel = MakeButton("刷新列表", 670, 26, 100, 30, InputBg);
+            Button btnRefKernel = MakeButton("刷新列表", 740, 26, 118, 30, InputBg);
             btnRefKernel.Click += delegate { RefreshKernelsAsync(); };
             gbKernel.Controls.Add(btnRefKernel);
 
-            Button btnImportKernel = MakeButton("导入本地 EXE", 780, 26, 118, 30, AccentBlue);
+            Button btnImportKernel = MakeButton("导入本地 EXE", 868, 26, 148, 30, AccentBlue);
             btnImportKernel.Click += delegate { ImportLocalKernel(); };
             gbKernel.Controls.Add(btnImportKernel);
 
-            Button btnOpenKernels = MakeButton("内核目录", 908, 26, 104, 30, InputBg);
+            Button btnOpenKernels = MakeButton("打开内核目录", 1026, 26, 126, 30, InputBg);
             btnOpenKernels.Click += delegate
             {
                 string kd = Path.Combine(_launcherDir, "kernels");
@@ -1041,7 +1041,7 @@ namespace GTA6Hub
             gbDirs.ForeColor = TextMain;
             gbDirs.BackColor = CardBg;
             gbDirs.Location = new Point(14, 88);
-            gbDirs.Size = new Size(1030, 118);
+            gbDirs.Size = new Size(1168, 118);
             page.Controls.Add(gbDirs);
 
             _tbGameDir = AddDirRow(gbDirs, "游戏目录:", 24, _cfg.GameDir, "选择包含 game_scarlett_master.exe 的游戏目录");
@@ -1054,13 +1054,13 @@ namespace GTA6Hub
             gbPreset.ForeColor = TextMain;
             gbPreset.BackColor = CardBg;
             gbPreset.Location = new Point(14, 212);
-            gbPreset.Size = new Size(1030, 126);
+            gbPreset.Size = new Size(1168, 126);
             page.Controls.Add(gbPreset);
 
             _rbSmooth = new RadioButton();
             _rbSmooth.Text = "流畅优先（推荐）：Series S 360p + DLSS UltraPerformance + 3X 帧生成（零花屏高流畅）";
             _rbSmooth.Location = new Point(18, 26);
-            _rbSmooth.Size = new Size(990, 24);
+            _rbSmooth.AutoSize = true;
             _rbSmooth.ForeColor = Color.FromArgb(130, 235, 175);
             _rbSmooth.CheckedChanged += delegate { if (_rbSmooth.Checked) ApplyPresetToControls("smooth"); };
             gbPreset.Controls.Add(_rbSmooth);
@@ -1068,83 +1068,83 @@ namespace GTA6Hub
             _rbQuality = new RadioButton();
             _rbQuality.Text = "清晰画质：Series S 540p + DLSS Performance + 2X 帧生成（画面更清晰）";
             _rbQuality.Location = new Point(18, 54);
-            _rbQuality.Size = new Size(990, 24);
+            _rbQuality.AutoSize = true;
             _rbQuality.ForeColor = TextMain;
             _rbQuality.CheckedChanged += delegate { if (_rbQuality.Checked) ApplyPresetToControls("quality"); };
             gbPreset.Controls.Add(_rbQuality);
 
             _rbCustom = new RadioButton();
-            _rbCustom.Text = "自定义参数：";
-            _rbCustom.Location = new Point(18, 84);
-            _rbCustom.Size = new Size(115, 24);
+            _rbCustom.Text = "自定义:";
+            _rbCustom.Location = new Point(18, 86);
+            _rbCustom.AutoSize = true;
             _rbCustom.ForeColor = TextMain;
             _rbCustom.CheckedChanged += delegate { ToggleCustomControls(); };
             gbPreset.Controls.Add(_rbCustom);
 
-            gbPreset.Controls.Add(MakeLabel("主机:", 140, 87, 44, 20, TextMuted, 9f, FontStyle.Regular));
+            gbPreset.Controls.Add(MakeLabel("主机:", 116, 88, 50, 20, TextMuted, 8.5f, FontStyle.Regular));
             _cbConsole = new ComboBox();
             _cbConsole.DropDownStyle = ComboBoxStyle.DropDownList;
             _cbConsole.Items.AddRange(new object[] { "series-s", "series-x" });
-            _cbConsole.Location = new Point(185, 84);
-            _cbConsole.Size = new Size(105, 26);
+            _cbConsole.Location = new Point(170, 84);
+            _cbConsole.Size = new Size(106, 26);
             gbPreset.Controls.Add(_cbConsole);
 
-            gbPreset.Controls.Add(MakeLabel("内部分辨率:", 302, 87, 80, 20, TextMuted, 9f, FontStyle.Regular));
+            gbPreset.Controls.Add(MakeLabel("分辨率:", 290, 88, 70, 20, TextMuted, 8.5f, FontStyle.Regular));
             _cbSRes = new ComboBox();
             _cbSRes.DropDownStyle = ComboBoxStyle.DropDownList;
             _cbSRes.Items.AddRange(new object[] { "360", "540", "720" });
-            _cbSRes.Location = new Point(385, 84);
+            _cbSRes.Location = new Point(362, 84);
             _cbSRes.Size = new Size(76, 26);
             gbPreset.Controls.Add(_cbSRes);
 
-            gbPreset.Controls.Add(MakeLabel("DLSS:", 474, 87, 46, 20, TextMuted, 9f, FontStyle.Regular));
+            gbPreset.Controls.Add(MakeLabel("DLSS:", 454, 88, 55, 20, TextMuted, 8.5f, FontStyle.Regular));
             _cbDlss = new ComboBox();
             _cbDlss.DropDownStyle = ComboBoxStyle.DropDownList;
             _cbDlss.Items.AddRange(new object[] { "ultraperformance", "performance", "balanced", "quality", "off" });
-            _cbDlss.Location = new Point(522, 84);
-            _cbDlss.Size = new Size(148, 26);
+            _cbDlss.Location = new Point(512, 84);
+            _cbDlss.Size = new Size(176, 26);
             gbPreset.Controls.Add(_cbDlss);
 
-            gbPreset.Controls.Add(MakeLabel("帧生成:", 682, 87, 54, 20, TextMuted, 9f, FontStyle.Regular));
+            gbPreset.Controls.Add(MakeLabel("帧生成:", 704, 88, 66, 20, TextMuted, 8.5f, FontStyle.Regular));
             _cbFg = new ComboBox();
             _cbFg.DropDownStyle = ComboBoxStyle.DropDownList;
             _cbFg.Items.AddRange(new object[] { "0 (关)", "2X", "3X", "4X", "5X", "6X" });
-            _cbFg.Location = new Point(738, 84);
-            _cbFg.Size = new Size(86, 26);
+            _cbFg.Location = new Point(774, 84);
+            _cbFg.Size = new Size(90, 26);
             gbPreset.Controls.Add(_cbFg);
 
-            gbPreset.Controls.Add(MakeLabel("帧率上限:", 834, 87, 68, 20, TextMuted, 9f, FontStyle.Regular));
+            gbPreset.Controls.Add(MakeLabel("帧率上限:", 880, 88, 80, 20, TextMuted, 8.5f, FontStyle.Regular));
             _cbFpsCap = new ComboBox();
             _cbFpsCap.DropDownStyle = ComboBoxStyle.DropDownList;
             _cbFpsCap.Items.AddRange(new object[] { "1000", "60", "30" });
-            _cbFpsCap.Location = new Point(904, 84);
-            _cbFpsCap.Size = new Size(80, 26);
+            _cbFpsCap.Location = new Point(966, 84);
+            _cbFpsCap.Size = new Size(90, 26);
             gbPreset.Controls.Add(_cbFpsCap);
 
             // Action Bar
-            _btnLaunch = MakeButton("▶ 启动游戏", 14, 348, 220, 42, AccentGreen);
-            _btnLaunch.Font = MakeFont(11f, FontStyle.Bold);
+            _btnLaunch = MakeButton("▶ 启动游戏", 14, 348, 224, 42, AccentGreen);
+            _btnLaunch.Font = MakeFont(10.5f, FontStyle.Bold);
             _btnLaunch.Click += delegate { LaunchGame(); };
             page.Controls.Add(_btnLaunch);
 
-            _btnWarm = MakeButton("⚡ 管线预热", 248, 348, 175, 42, AccentBlue);
+            _btnWarm = MakeButton("⚡ 管线预热", 252, 348, 166, 42, AccentBlue);
             _btnWarm.Click += delegate { StartWarm(); };
             page.Controls.Add(_btnWarm);
 
-            _btnStopWarm = MakeButton("停止预热", 432, 348, 96, 42, InputBg);
+            _btnStopWarm = MakeButton("停止预热", 430, 348, 120, 42, InputBg);
             _btnStopWarm.Enabled = false;
             _btnStopWarm.Click += delegate { StopWarm(); };
             page.Controls.Add(_btnStopWarm);
 
-            _btnBackupSave = MakeButton("💾 一键备份存档", 542, 348, 150, 42, InputBg);
+            _btnBackupSave = MakeButton("💾 备份存档", 562, 348, 190, 42, InputBg);
             _btnBackupSave.Click += delegate { BackupSaves(); };
             page.Controls.Add(_btnBackupSave);
 
-            _btnFixTdr = MakeButton("🛡 修复 TDR(60s)", 706, 348, 155, 42, AccentAmber);
+            _btnFixTdr = MakeButton("🛡 修复 TDR(60s)", 764, 348, 210, 42, AccentAmber);
             _btnFixTdr.Click += delegate { FixTdrDelay(); };
             page.Controls.Add(_btnFixTdr);
 
-            Button btnOpenDir = MakeButton("打开所在目录", 875, 348, 169, 42, InputBg);
+            Button btnOpenDir = MakeButton("打开所在目录", 986, 348, 196, 42, InputBg);
             btnOpenDir.Click += delegate { Process.Start("explorer.exe", _launcherDir); };
             page.Controls.Add(btnOpenDir);
 
@@ -1152,26 +1152,27 @@ namespace GTA6Hub
             _tbLog = new TextBox();
             _tbLog.Multiline = true;
             _tbLog.ReadOnly = true;
+            _tbLog.WordWrap = true;
             _tbLog.ScrollBars = ScrollBars.Vertical;
             _tbLog.BackColor = Color.FromArgb(16, 18, 24);
             _tbLog.ForeColor = Color.FromArgb(205, 220, 235);
-            _tbLog.Font = new Font("Consolas", 9.5f);
+            _tbLog.Font = new Font("Consolas", 9f);
             _tbLog.Location = new Point(14, 400);
-            _tbLog.Size = new Size(1030, 208);
+            _tbLog.Size = new Size(1168, 236);
             _tbLog.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             page.Controls.Add(_tbLog);
         }
 
         private void BuildVramTab(TabPage page)
         {
-            _lblProcSummary = MakeLabel("正在扫描占用显存与高内存的后台进程（系统核心进程与当前启动器受白名单保护）...", 14, 14, 580, 24, TextMain, 9.5f, FontStyle.Bold);
+            _lblProcSummary = MakeLabel("正在扫描占用显存与高内存的后台进程（系统核心进程与当前启动器受白名单保护）...", 14, 15, 620, 24, TextMain, 8.8f, FontStyle.Bold);
             page.Controls.Add(_lblProcSummary);
 
-            Button btnRefresh = MakeButton("刷新进程", 600, 10, 110, 32, InputBg);
+            Button btnRefresh = MakeButton("刷新进程", 648, 10, 130, 32, InputBg);
             btnRefresh.Click += delegate { RefreshProcsAsync(); };
             page.Controls.Add(btnRefresh);
 
-            Button btnRecCheck = MakeButton("勾选推荐清理", 720, 10, 130, 32, AccentBlue);
+            Button btnRecCheck = MakeButton("勾选推荐清理", 790, 10, 170, 32, AccentBlue);
             btnRecCheck.Click += delegate
             {
                 foreach (ListViewItem lvi in _lvProcs.Items)
@@ -1182,99 +1183,99 @@ namespace GTA6Hub
             };
             page.Controls.Add(btnRecCheck);
 
-            Button btnKill = MakeButton("结束选中释放显存", 860, 10, 184, 32, Color.FromArgb(190, 58, 58));
+            Button btnKill = MakeButton("结束选中释放显存", 972, 10, 210, 32, Color.FromArgb(190, 58, 58));
             btnKill.Click += delegate { KillSelectedProcs(); };
             page.Controls.Add(btnKill);
 
             _lvProcs = new ListView();
             _lvProcs.Location = new Point(14, 52);
-            _lvProcs.Size = new Size(1030, 556);
+            _lvProcs.Size = new Size(1168, 584);
             _lvProcs.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             _lvProcs.View = View.Details;
             _lvProcs.FullRowSelect = true;
             _lvProcs.CheckBoxes = true;
             _lvProcs.BackColor = CardBg;
             _lvProcs.ForeColor = TextMain;
-            _lvProcs.Columns.Add("进程名", 210);
-            _lvProcs.Columns.Add("PID", 75);
-            _lvProcs.Columns.Add("GPU 占用", 95);
-            _lvProcs.Columns.Add("内存 (MB)", 95);
-            _lvProcs.Columns.Add("建议", 120);
-            _lvProcs.Columns.Add("路径", 415);
+            _lvProcs.Columns.Add("进程名", 215);
+            _lvProcs.Columns.Add("PID", 85);
+            _lvProcs.Columns.Add("GPU 占用", 115);
+            _lvProcs.Columns.Add("内存(MB)", 115);
+            _lvProcs.Columns.Add("建议", 115);
+            _lvProcs.Columns.Add("路径", 500);
             page.Controls.Add(_lvProcs);
         }
 
         private void BuildRaceTab(TabPage page)
         {
-            page.Controls.Add(MakeLabel("筛选:", 14, 16, 46, 22, TextMuted, 9.5f, FontStyle.Regular));
+            page.Controls.Add(MakeLabel("筛选:", 14, 16, 52, 22, TextMuted, 8.8f, FontStyle.Regular));
             _cbRaceFilter = new ComboBox();
             _cbRaceFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             _cbRaceFilter.Items.AddRange(new object[] { "仅 NVIDIA 已测 (推荐)", "NVIDIA 8GB·中端优先", "全部社区项目" });
             _cbRaceFilter.SelectedIndex = 0;
-            _cbRaceFilter.Location = new Point(62, 12);
-            _cbRaceFilter.Size = new Size(190, 28);
+            _cbRaceFilter.Location = new Point(70, 12);
+            _cbRaceFilter.Size = new Size(210, 28);
             _cbRaceFilter.SelectedIndexChanged += delegate { ApplyRaceFilter(); };
             page.Controls.Add(_cbRaceFilter);
 
-            page.Controls.Add(MakeLabel("下载源:", 264, 16, 56, 22, TextMuted, 9.5f, FontStyle.Regular));
+            page.Controls.Add(MakeLabel("下载源:", 294, 16, 66, 22, TextMuted, 8.8f, FontStyle.Regular));
             _cbRaceSource = new ComboBox();
             _cbRaceSource.DropDownStyle = ComboBoxStyle.DropDownList;
             _cbRaceSource.Items.AddRange(new object[] { "GitHub 官方", "GTA HUB 镜像 (git.gtahub.st)" });
             _cbRaceSource.SelectedIndex = _cfg.MirrorMode ? 1 : 0;
-            _cbRaceSource.Location = new Point(322, 12);
-            _cbRaceSource.Size = new Size(215, 28);
+            _cbRaceSource.Location = new Point(366, 12);
+            _cbRaceSource.Size = new Size(234, 28);
             _cbRaceSource.SelectedIndexChanged += delegate { _cfg.MirrorMode = (_cbRaceSource.SelectedIndex == 1); _cfg.Save(_configPath); };
             page.Controls.Add(_cbRaceSource);
 
-            Button btnOnline = MakeButton("在线刷新榜单", 550, 10, 128, 32, InputBg);
+            Button btnOnline = MakeButton("在线刷新榜单", 614, 10, 152, 32, InputBg);
             btnOnline.Click += delegate { RefreshRaceOnlineAsync(); };
             page.Controls.Add(btnOnline);
 
-            _btnPullRelease = MakeButton("一键拉取预编译内核", 688, 10, 180, 32, AccentGreen);
+            _btnPullRelease = MakeButton("拉取预编译内核", 778, 10, 198, 32, AccentGreen);
             _btnPullRelease.Click += delegate { PullSelectedReleaseAsync(); };
             page.Controls.Add(_btnPullRelease);
 
-            Button btnOpenRepo = MakeButton("打开 GitHub 仓库", 878, 10, 166, 32, AccentBlue);
+            Button btnOpenRepo = MakeButton("打开 GitHub 仓库", 988, 10, 194, 32, AccentBlue);
             btnOpenRepo.Click += delegate { OpenSelectedRepo(false); };
             page.Controls.Add(btnOpenRepo);
 
             _lvRace = new ListView();
             _lvRace.Location = new Point(14, 52);
-            _lvRace.Size = new Size(1030, 352);
+            _lvRace.Size = new Size(1168, 368);
             _lvRace.View = View.Details;
             _lvRace.FullRowSelect = true;
             _lvRace.BackColor = CardBg;
             _lvRace.ForeColor = TextMain;
-            _lvRace.Columns.Add("适配分", 68);
-            _lvRace.Columns.Add("Stage", 60);
-            _lvRace.Columns.Add("项目名", 160);
-            _lvRace.Columns.Add("仓库", 240);
-            _lvRace.Columns.Add("实测硬件", 100);
-            _lvRace.Columns.Add("实测帧率", 130);
-            _lvRace.Columns.Add("稳定性", 80);
-            _lvRace.Columns.Add("画面阶段", 160);
+            _lvRace.Columns.Add("适配分", 82);
+            _lvRace.Columns.Add("Stage", 74);
+            _lvRace.Columns.Add("项目名", 165);
+            _lvRace.Columns.Add("仓库", 255);
+            _lvRace.Columns.Add("实测硬件", 110);
+            _lvRace.Columns.Add("实测帧率", 135);
+            _lvRace.Columns.Add("稳定性", 85);
+            _lvRace.Columns.Add("画面阶段", 238);
             _lvRace.SelectedIndexChanged += delegate { ShowSelectedRaceDetail(); };
             page.Controls.Add(_lvRace);
 
             _tbRaceDetail = new TextBox();
             _tbRaceDetail.Multiline = true;
             _tbRaceDetail.ReadOnly = true;
+            _tbRaceDetail.WordWrap = true;
             _tbRaceDetail.ScrollBars = ScrollBars.Vertical;
             _tbRaceDetail.BackColor = Color.FromArgb(16, 18, 24);
             _tbRaceDetail.ForeColor = TextMain;
-            _tbRaceDetail.Location = new Point(14, 414);
-            _tbRaceDetail.Size = new Size(1030, 194);
-            _tbRaceDetail.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            _tbRaceDetail.Location = new Point(14, 430);
+            _tbRaceDetail.Size = new Size(1168, 206);
             page.Controls.Add(_tbRaceDetail);
         }
 
         private void BuildDiagTab(TabPage page)
         {
-            Button btnRefLogs = MakeButton("刷新最近日志", 14, 10, 130, 32, AccentBlue);
+            Button btnRefLogs = MakeButton("刷新最近日志", 14, 10, 160, 32, AccentBlue);
             btnRefLogs.Click += delegate { RefreshDiagLogsAsync(); };
             page.Controls.Add(btnRefLogs);
 
-            Button btnOpenLogFile = MakeButton("用记事本打开选中日志", 156, 10, 175, 32, InputBg);
+            Button btnOpenLogFile = MakeButton("记事本打开日志", 186, 10, 190, 32, InputBg);
             btnOpenLogFile.Click += delegate
             {
                 LogReport rep = _lbLogs.SelectedItem as LogReport;
@@ -1282,7 +1283,7 @@ namespace GTA6Hub
             };
             page.Controls.Add(btnOpenLogFile);
 
-            Button btnOpenLogDir = MakeButton("打开日志目录", 342, 10, 130, 32, InputBg);
+            Button btnOpenLogDir = MakeButton("打开日志目录", 388, 10, 160, 32, InputBg);
             btnOpenLogDir.Click += delegate
             {
                 string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"victory\logs");
@@ -1293,8 +1294,7 @@ namespace GTA6Hub
 
             _lbLogs = new ListBox();
             _lbLogs.Location = new Point(14, 52);
-            _lbLogs.Size = new Size(340, 556);
-            _lbLogs.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            _lbLogs.Size = new Size(410, 584);
             _lbLogs.BackColor = CardBg;
             _lbLogs.ForeColor = TextMain;
             _lbLogs.DisplayMember = "FileName";
@@ -1304,13 +1304,13 @@ namespace GTA6Hub
             _tbLogReport = new TextBox();
             _tbLogReport.Multiline = true;
             _tbLogReport.ReadOnly = true;
-            _tbLogReport.ScrollBars = ScrollBars.Both;
+            _tbLogReport.WordWrap = true;
+            _tbLogReport.ScrollBars = ScrollBars.Vertical;
             _tbLogReport.BackColor = Color.FromArgb(16, 18, 24);
             _tbLogReport.ForeColor = Color.FromArgb(205, 225, 240);
-            _tbLogReport.Font = new Font("Consolas", 9.5f);
-            _tbLogReport.Location = new Point(366, 52);
-            _tbLogReport.Size = new Size(678, 556);
-            _tbLogReport.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            _tbLogReport.Font = new Font("Consolas", 8.5f);
+            _tbLogReport.Location = new Point(436, 52);
+            _tbLogReport.Size = new Size(746, 584);
             page.Controls.Add(_tbLogReport);
         }
 
@@ -1741,7 +1741,7 @@ namespace GTA6Hub
                         if (bp.UsesGpu) lvi.ForeColor = Color.FromArgb(255, 200, 100);
                         _lvProcs.Items.Add(lvi);
                     }
-                    _lblProcSummary.Text = string.Format("共发现 {0} 个可清理后台进程（其中 {1} 个正在占用 NVIDIA 显卡显存）。系统核心进程已自动隐藏保护。", _bgProcs.Count, gpuCount);
+                    _lblProcSummary.Text = string.Format("可清理进程 {0} 个（其中 {1} 个占用 GPU 显存，系统进程已保护）", _bgProcs.Count, gpuCount);
                 }));
             });
         }
