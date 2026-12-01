@@ -1,0 +1,25 @@
+# 构建输出
+dist/
+*.exe
+*.dll
+*.pdb
+
+# 运行时与第三方内核目录
+kernels/
+logs/
+save-backups/
+NVIDIA-Streamline*/
+cache-*/
+work/
+
+# 个人配置与缓存文件
+hub-config.json
+race-cache.json
+launcher-config.json
+builds-meta.json
+*.log
+*.log.err
+*.bin
+*.rpf
+*.xvd
+*.bak*
